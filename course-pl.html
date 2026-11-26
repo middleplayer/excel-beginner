@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs Excela – poziom podstawowy</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Kurs Excela – poziom podstawowy</h1>
+  <nav class="langs"><a href="course-en.html">English</a><a href="course-pl.html" class="current">Polski</a></nav>
+</header>
+
+<main>
+  <section class="task-head">
+    <h2 id="task-title"></h2>
+    <div id="task-desc" class="desc"></div>
+  </section>
+
+  <div class="toolbar" role="toolbar">
+    <button type="button" id="btn-sort" data-ui="sort"></button>
+    <button type="button" id="btn-chart" data-ui="insert_chart"></button>
+    <span class="sep"></span>
+    <button type="button" id="btn-undo" data-ui="undo" data-ui-title="undo_hint"></button>
+    <button type="button" id="btn-reset" data-ui="reset"></button>
+    <span class="grow"></span>
+    <button type="button" id="btn-solution" class="solution-btn" aria-pressed="false"></button>
+  </div>
+
+  <div class="formula-bar">
+    <span id="namebox" class="namebox"></span>
+    <span class="fx">fx</span>
+    <input id="formula" type="text" spellcheck="false" autocomplete="off">
+  </div>
+
+  <div class="grid-wrap">
+    <table id="grid" class="grid"></table>
+  </div>
+
+  <div id="chart-box" class="chart-box" hidden>
+    <div class="chart-tools">
+      <label><span data-ui="chart_title"></span> <input id="chart-title" type="text"></label>
+      <button type="button" id="chart-remove" data-ui="remove_chart"></button>
+    </div>
+    <div class="chart-canvas"><canvas id="chart"></canvas></div>
+  </div>
+
+  <div id="sol-chart-box" class="chart-box solution" hidden>
+    <div class="chart-tools"><strong data-ui="solution_chart"></strong></div>
+    <div class="chart-canvas"><canvas id="sol-chart"></canvas></div>
+  </div>
+
+  <p class="help" data-ui="help"></p>
+</main>
+
+<footer class="bottom">
+  <div id="status" class="status" aria-live="polite"></div>
+  <nav id="tabs" class="tabs"></nav>
+</footer>
+
+<div id="flash" class="flash" hidden></div>
+
+<div id="sort-dialog" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <h3 data-ui="sort"></h3>
+    <label class="row"><input type="checkbox" id="sort-headers"> <span data-ui="has_headers"></span></label>
+    <label class="row"><span data-ui="sort_by"></span> <select id="sort-by"></select></label>
+    <label class="row"><span data-ui="order"></span>
+      <select id="sort-order">
+        <option value="asc" data-ui="asc"></option>
+        <option value="desc" data-ui="desc"></option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button type="button" id="sort-cancel" data-ui="cancel"></button>
+      <button type="button" id="sort-ok" class="primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="reset-dialog" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <h3 data-ui="reset"></h3>
+    <p data-ui="reset_confirm"></p>
+    <div class="modal-actions">
+      <button type="button" id="reset-cancel" data-ui="cancel"></button>
+      <button type="button" id="reset-ok" class="primary danger" data-ui="reset"></button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/hyperformula.full.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="logic.js"></script>
+<script src="data-pl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
